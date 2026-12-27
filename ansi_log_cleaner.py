@@ -7,8 +7,8 @@ import re
 import tempfile
 import unicodedata
 
-CSI=re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
-OSC=re.compile(r"\x1b\].*?(?:\x07|\x1b\\)",re.DOTALL)
+CSI=re.compile(r"(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]")
+OSC=re.compile(r"(?:\x1b\]|\x9d).*?(?:\x07|\x1b\\|\x9c)",re.DOTALL)
 
 def clean(text:str)->str:
     text=OSC.sub("",text); text=CSI.sub("",text)
